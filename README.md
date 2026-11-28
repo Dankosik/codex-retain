@@ -1,14 +1,32 @@
-# Codex Retain: automatic cleanup for archived Codex chats
+<p align="center">
+  <img src="https://raw.githubusercontent.com/Dankosik/codex-retain/main/.github/assets/logo.png" alt="codex-retain logo" width="180" />
+</p>
 
-Keep finished conversations for as long as you need them. Let the rest expire.
+<h1 align="center">Codex Retain</h1>
+
+<p align="center">
+  <strong>Keep finished OpenAI Codex conversations for as long as you need them. Let the rest expire.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/Dankosik/codex-retain/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Dankosik/codex-retain/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+  <a href="https://github.com/Dankosik/codex-retain/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/Dankosik/codex-retain?sort=semver"></a>
+  <a href="#quick-start"><img alt="Platform: macOS" src="https://img.shields.io/badge/platform-macOS-lightgrey"></a>
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#everyday-commands">Commands</a> ·
+  <a href="#compatibility">Compatibility</a> ·
+  <a href="#measured-performance">Benchmarks</a>
+</p>
+
+---
 
 Codex Retain is an open-source CLI that automatically deletes eligible **local
 OpenAI Codex chats after a configurable time in the archive**. Set a retention
 period, protect important conversations, and let macOS run the cleanup each hour.
-
-[![CI](https://github.com/Dankosik/codex-retain/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Dankosik/codex-retain/actions/workflows/ci.yml)
-[MIT license](LICENSE) · [Quick start](#quick-start) · [Commands](#everyday-commands) ·
-[Compatibility](#compatibility) · [Benchmarks](#measured-performance)
 
 ## Why archived Codex chats need a retention policy
 
