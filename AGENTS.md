@@ -69,22 +69,17 @@ their application.
 
 | Task pressure | Skill |
 | --- | --- |
-| Implement clear requirements | [rust-implement](.agents/skills/rust-implement/SKILL.md) |
-| Ownership, borrowing, types, idiomatic code | [rust-idiomatic](.agents/skills/rust-idiomatic/SKILL.md) |
-| Responsibilities and module boundaries | [rust-design](.agents/skills/rust-design/SKILL.md) |
-| Arguments, configuration, output, help | [rust-cli-interface](.agents/skills/rust-cli-interface/SKILL.md) |
-| Errors and process exit | [rust-errors](.agents/skills/rust-errors/SKILL.md) |
-| Streaming and buffering | [rust-io](.agents/skills/rust-io/SKILL.md) |
-| Files, paths, replacement, permissions | [rust-filesystem](.agents/skills/rust-filesystem/SKILL.md) |
-| Child processes and pipes | [rust-processes](.agents/skills/rust-processes/SKILL.md) |
-| Threads, cancellation, bounded work | [rust-concurrency](.agents/skills/rust-concurrency/SKILL.md) |
-| Allocation and retained memory | [rust-memory](.agents/skills/rust-memory/SKILL.md) |
-| Performance investigation | [rust-performance](.agents/skills/rust-performance/SKILL.md) |
-| Defect investigation | [rust-debugging](.agents/skills/rust-debugging/SKILL.md) |
-| Function-level behavior tests | [rust-testing](.agents/skills/rust-testing/SKILL.md) |
-| Real executable contract tests | [rust-cli-testing](.agents/skills/rust-cli-testing/SKILL.md) |
-| Cargo, toolchain, build configuration | [rust-build](.agents/skills/rust-build/SKILL.md) |
-| Packaging and releases | [rust-distribution](.agents/skills/rust-distribution/SKILL.md) |
+| Deep modules, Deletion Test, Design It Twice, script/CI verification | [engineering-craft](.agents/skills/engineering-craft/SKILL.md) |
+| Write, design, or refactor Rust modules, types, ownership, errors, and pipeline | [rust-coder](.agents/skills/rust-coder/SKILL.md) |
+| Choosing or upgrading crates, features, MSRV, edition, vendor forks | [rust-dependencies](.agents/skills/rust-dependencies/SKILL.md) |
+| Minimal proving layers, Mutation Mental Test, doctests, determinism | [rust-testing](.agents/skills/rust-testing/SKILL.md) |
+| Causal defect diagnosis, flaky tests, borrow/lifetime traces | [rust-debugging](.agents/skills/rust-debugging/SKILL.md) |
+| Profiling, tail latency, memory/RSS, allocations, hot-path idioms | [rust-performance](.agents/skills/rust-performance/SKILL.md) |
+| Untrusted paths, symlinks, subprocesses, redaction, bounds | [rust-security](.agents/skills/rust-security/SKILL.md) |
+| Independent two-axis falsification review (`PASS`/`FAIL`) | [rust-review](.agents/skills/rust-review/SKILL.md) |
+| Async Tokio cancellation/timers/locks (only if async is introduced) | [rust-tokio](.agents/skills/rust-tokio/SKILL.md) |
+| HTTP/Axum APIs (only if an HTTP boundary is introduced) | [rust-http-api](.agents/skills/rust-http-api/SKILL.md) |
+| PostgreSQL/SQLx boundaries (only if a database is introduced) | [rust-postgres](.agents/skills/rust-postgres/SKILL.md) |
 
 ## Work and verification
 
