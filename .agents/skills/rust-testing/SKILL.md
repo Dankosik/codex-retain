@@ -1,20 +1,21 @@
 ---
 name: rust-testing
-description: "Behavior. Use when writing or improving focused Rust CLI unit tests, deterministic fixtures, property tests, fuzz targets, or I/O test doubles."
+description: >-
+  Rust testing strategy and audit: minimal proving layer, Mutation Mental Test, compile_fail
+  doctests, paused Tokio time vs real I/O, deterministic sync, and zero tests on scripts/CI/infra.
+license: MIT OR Apache-2.0
 ---
 
 # Rust Testing
 
-**Behavior first.** Identify the observable promise a change could break. Choose fixture values and relationships that distinguish correct behavior from a plausible defect; derive expectations independently of the implementation. Honor supplied requirements and settled technical choices; resolve only what the task leaves open.
+Which plausible contract violation would break this test? Pick the narrowest layer where the distinction is observable. Keep the decisive input, event order, and an expected result derived independently of the implementation visible in the test body. A small local helper can hide transport wiring and return the real response. Respect role boundaries and file freezes.
 
-Read existing tests, features, and the Rust baseline before choosing APIs. Start with ordinary values and direct calls. Cursor and small Read or Write implementations can expose meaningful I/O behavior without a general mocking framework. Replace collaborators beyond the property being tested; avoid traits created solely to mock internal choreography.
+- Verify pure logic directly by passing clocks, IDs, or seeds as parameters (no mock `Clock`/`Rng` traits); verify public contracts through the public API or client. Reserve inline `#[cfg(test)]` for private algorithms and unreachable internal ceilings.
+- Verify HTTP middleware, auth precedence, and extractors on a mounted `Router` via `tower::ServiceExt::oneshot`. Verify sockets, framing, and cancellation over local loopback (`127.0.0.1:0`).
+- Verify database RLS, constraints, transactions, and broker delivery against a real local engine or pooler. Never mock internal seams or drop shared external streams.
 
-Preserve relevant distinctions through the assertion. Lossy text conversion, trimming, sorting, decoding, or helpers must not make an incorrect result appear correct. Verify byte boundaries, aliases, or ordering when they are part of the contract. A round trip alone can miss the same defect shared by encoder and decoder.
+After a failure, check the state left for the next caller (follower departure and leader panic have different consequences in singleflight; rejected mutations must not evict warm cache entries). Never weaken assertions on RLS, DB constraints, money/overflow arithmetic, auth order, SSRF, rollback, or redaction. When uncertain, confirm that breaking the invariant turns the test red. Targeted `cargo mutants --package <pkg> --file <path>` complements phase checks.
 
-Make failures identify the rule. Group cases that share behavior and separate unrelated obligations. For fallible I/O, inject relevant short operations or a failure after partial progress, including flush when completion depends on it.
+`tokio::time::pause()` advances only monotonic Tokio time. Auto-advance can exhaust a connection acquire timeout before real blocking I/O finishes. Wait for an observable event (`oneshot`, `watch`, `Barrier`, `Notify`), then test deadlines without wall-clock sleeps, and join test-owned tasks on exit.
 
-Control time, scheduling, and shared state. Bound waits, join workers, and propagate their failures. Use isolated child environments for process-global settings rather than racing mutations across tests.
-
-Use property tests or fuzzing for meaningful input spaces and invariants; retain discovered failures as regressions. Challenge whether the defect could survive the test or a harmless refactor could break it.
-
-Run the relevant tests and confirm discovery, ignored cases, and feature coverage. Passing tests establish exercised behavior; report any real-process, platform, or performance boundary left untested.
+Filtered test commands (`cargo test <filter>`, `cargo nextest run <filter>`) can exit `0` with zero executed tests — always check executed test names and non-zero counts. `cargo nextest` and `--tests`/`--lib` skip doctests; run `cargo test --doc -p <pkg>` explicitly for `compile_fail` boundaries. For utility scripts, CI workflows, infrastructure, and test helpers, use [native validators and live runs](../engineering-craft/SKILL.md#utility-scripts-and-verification) with zero unit tests.
