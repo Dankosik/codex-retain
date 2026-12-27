@@ -5,6 +5,8 @@ rust-cli-template. Read docs/architecture.md and the compatibility evidence
 before changing deletion, capture or recovery. All validation must use synthetic
 profiles; never delete real conversations without separate explicit authority.
 
+**Think like a maintainer.** You are responsible for the code you write and the decisions you make. Exercise independent engineering judgment. Make choices as if you will be the one maintaining, debugging, and evolving this project for years to come.
+
 ## Scope and decisions
 
 Own the requested outcome through implementation, proportionate verification,
